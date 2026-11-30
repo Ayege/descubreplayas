@@ -177,13 +177,19 @@ def _run_entrypoint(env_extra: dict[str, str]) -> str:
         stub.parent.mkdir()
         stub.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
         stub.chmod(0o755)
-        env = {"PATH": f"{stub.parent}:{os.environ['PATH']}", "STREAMLIT_INDEX_HTML": str(page), **env_extra}
+        env = {
+            "PATH": f"{stub.parent}:{os.environ['PATH']}",
+            "STREAMLIT_INDEX_HTML": str(page),
+            "DASHBOARD_SHELL_DIR": str(_REPO / "dashboard" / "shell"),
+            **env_extra,
+        }
         bash = shutil.which("bash")
         _check(bash is not None, "bash is needed to run the entrypoint")
         result = subprocess.run(  # noqa: S603 - fixed local script, test only
             [bash, str(_REPO / "docker-entrypoint-dashboard.sh")], env=env, capture_output=True, text=True, timeout=60,
         )
         _check(result.returncode == 0, f"entrypoint failed: {result.stderr[-300:]}")
+        _check((root / "paused.html").is_file(), "the idle pause page is served beside index.html")
         return page.read_text(encoding="utf-8")
 
 
@@ -194,7 +200,9 @@ def _inline_scripts(page: str) -> list[str]:
 def test_entrypoint_injects_working_scripts() -> None:
     page = _run_entrypoint({"GA_MEASUREMENT_ID": "G-TEST123"})
     scripts = _inline_scripts(page)
-    _check(len(scripts) == 2, f"expected the GA and canonical scripts, found {len(scripts)}")
+    _check(len(scripts) == 3, f"expected the GA, canonical and idle-pause scripts, found {len(scripts)}")
+    idle = next(s for s in scripts if "/paused.html?next=" in s)
+    _check('getElementsByTagName("iframe")' in idle, "the idle script is inlined whole")
     canonical = next(s for s in scripts if "canonical" in s)
     for piece in ('document.createElement("link")', 'setAttribute("rel", "canonical")', '"og:url"'):
         _check(piece in canonical, f"the shell must not strip the quotes from {piece}")
@@ -206,7 +214,7 @@ def test_entrypoint_injects_working_scripts() -> None:
             check = subprocess.run([node, "--check", "-"], input=script, capture_output=True, text=True, timeout=30)  # noqa: S603
             _check(check.returncode == 0, f"injected script does not parse: {check.stderr[:200]}")
     plain = _run_entrypoint({})
-    _check("googletagmanager" not in plain and len(_inline_scripts(plain)) == 1, "no GA without an ID")
+    _check("googletagmanager" not in plain and len(_inline_scripts(plain)) == 2, "no GA without an ID")
 
 
 def main() -> int:
