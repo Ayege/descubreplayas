@@ -197,7 +197,7 @@ jobs:
             --allow-unauthenticated \
             --min-instances 0 \
             --max-instances 3 \
-            --memory    1Gi \
+            --memory    512Mi \
             --cpu       1 \
             --update-env-vars  "API_BASE_URL=https://api.descubreplayas.com.do,APP_CANONICAL_URL=${{ secrets.APP_CANONICAL_URL }},GA_MEASUREMENT_ID=${{ secrets.GA_MEASUREMENT_ID }}" \
             --update-secrets   "SUPABASE_URL=sargapp-supabase-url:latest,SUPABASE_KEY=sargapp-supabase-key:latest" \
@@ -212,6 +212,7 @@ jobs:
                 | jq -r '.status.traffic[] | select(.tag=="candidate") | .url')
           curl --fail --silent --show-error --output /dev/null --max-time 60 --retry 5 --retry-delay 10 --retry-all-errors "$URL/_stcore/health"
           curl --fail --silent --show-error --output /dev/null --max-time 60 --retry 5 --retry-delay 10 --retry-all-errors "$URL/app/static/beaches/.gitkeep"
+          curl --fail --silent --show-error --output /dev/null --max-time 60 --retry 5 --retry-delay 10 --retry-all-errors "$URL/paused.html"
 
       - name: Send traffic to the new revision
         run: |

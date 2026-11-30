@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Descubre Playas RD 🌴</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f8fb; color: #12324a; text-align: center; padding: 24px; box-sizing: border-box;
+    }
+    main { max-width: 360px; }
+    h1 { font-size: 1.25rem; margin: 0 0 8px; }
+    p { margin: 0 0 20px; line-height: 1.4; color: #3d5a70; }
+    a {
+      display: inline-block; padding: 12px 22px; border-radius: 999px;
+      background: #0b7fab; color: #fff; text-decoration: none; font-weight: 600;
+    }
+    a:focus-visible { outline: 3px solid #12324a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🌴 Página en pausa</h1>
+    <p>La pausamos por inactividad.<br><span lang="en">Paused while you were away.</span></p>
+    <a id="resume" href="/">Continuar · Resume</a>
+  </main>
+  <script>
+    // Served beside Streamlit's index.html; see dashboard/shell/idle-pause.js.
+    (function () {
+      var next = new URLSearchParams(location.search).get("next") || "/";
+      // Same-site paths only: no "//host" or "/\host" redirects.
+      if (next.charAt(0) !== "/" || next.charAt(1) === "/" || next.charAt(1) === "\\") next = "/";
+      var link = document.getElementById("resume");
+      link.setAttribute("href", next);
+      // Coming back to a background tab resumes on its own.
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) location.replace(next);
+      });
+    })();
+  </script>
+</body>
+</html>

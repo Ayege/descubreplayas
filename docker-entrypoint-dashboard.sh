@@ -94,6 +94,18 @@ perl -i -pe 's|<html[^>]*>|<html lang="es-DO">|' "$INDEX_HTML"
 # (BEGIN{undef $/;}) rather than process line-by-line like the -pe default.
 perl -0777 -i -pe 's|<meta\s+name="viewport"\s+content="[^"]*"\s*/?>|<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />|s' "$INDEX_HTML"
 
+# Idle pause (cost guard): an open tab's websocket keeps Cloud Run billing the
+# instance around the clock. Inline the idle script and put the static page it
+# sends idle tabs to beside index.html, where Streamlit serves it at /paused.html.
+# The script is read from a file, so it needs no shell quoting.
+SHELL_DIR="${DASHBOARD_SHELL_DIR:-dashboard/shell}"
+if ! grep -q "data-idle-pause" "$INDEX_HTML"; then
+  IDLE_JS="$SHELL_DIR/idle-pause.js" perl -0777 -i -pe \
+    'BEGIN{open my $f, "<", $ENV{IDLE_JS} or die "idle-pause.js: $!"; local $/; $js = <$f>;} s|</head>|<script data-idle-pause>\n$js</script>\n</head>|' \
+    "$INDEX_HTML"
+fi
+cp "$SHELL_DIR/paused.html" "$(dirname "$INDEX_HTML")/paused.html"
+
 echo "✓ SEO tags injected into $INDEX_HTML"
 echo "  Canonical: $CANONICAL_URL"
 echo "  GA: ${GA_ID:-<none>}"
