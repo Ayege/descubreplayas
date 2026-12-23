@@ -77,9 +77,11 @@ FINGERPRINTS = (
     "Classic palm-lined white-sand beach on the Coconut Coast",
 )
 
-# GitHub allows 10 code searches a minute with a personal token, but the Actions
-# token was refused at one every 7 seconds. Six searches at this pace take 3 minutes.
-SEARCH_DELAY_S = 30.0
+# GitHub allows 10 code searches a minute with a personal token. It refuses the
+# Actions token far more often and at no steady rate, so a search that keeps being
+# refused is skipped and reported, not fatal: a whole copy of the project contains
+# every fingerprint, so one search that runs is enough to find it.
+SEARCH_DELAY_S = 10.0
 GITHUB_DELAY_S = 0.5
 PAGE_SIZE = 100
 MAX_FORK_PAGES = 10
@@ -193,9 +195,14 @@ def describe(api: _http.Api, copy: Copy) -> Copy:
     return copy
 
 
-def find_copies(api: _http.Api, allowed: set[str], fingerprints: Sequence[str] = FINGERPRINTS) -> list[Copy]:
-    """Every public copy that is neither this repository nor on the allow list."""
+def find_copies(
+    api: _http.Api, allowed: set[str], fingerprints: Sequence[str] = FINGERPRINTS,
+) -> tuple[list[Copy], list[str]]:
+    """Every public copy that is neither this repository nor on the allow list,
+    and the fingerprints GitHub would not search for.
+    """
     found: dict[str, Copy] = {}
+    skipped: list[str] = []
 
     def note(repo: str, reason: str) -> None:
         key = repo.lower()
@@ -206,9 +213,17 @@ def find_copies(api: _http.Api, allowed: set[str], fingerprints: Sequence[str] =
     for repo in sorted(list_forks(api)):
         note(repo, "fork")
     for phrase in fingerprints:
-        for repo in sorted(search_code(api, phrase)):
+        try:
+            repos = search_code(api, phrase)
+        except _http.FetchError as exc:
+            logger.warning("github: search for %r skipped (%s)", phrase, exc)
+            skipped.append(phrase)
+            continue
+        for repo in sorted(repos):
             note(repo, f'contains "{phrase}"')
-    return [describe(api, copy) for _, copy in sorted(found.items())]
+    if fingerprints and len(skipped) == len(fingerprints):
+        raise _http.FetchError("GitHub refused every code search")
+    return [describe(api, copy) for _, copy in sorted(found.items())], skipped
 
 
 def _cell(text: str) -> str:
@@ -216,9 +231,19 @@ def _cell(text: str) -> str:
     return html.escape(text.replace("|", "\\|").replace("\n", " "))[:200]
 
 
-def github_report(copies: Sequence[Copy]) -> str:
+def _skipped_note(skipped: Sequence[str]) -> str:
+    if not skipped:
+        return ""
+    return (
+        f"\nGitHub refused {len(skipped)} of the {len(FINGERPRINTS)} code searches this run "
+        f"({', '.join(f'`{phrase}`' for phrase in skipped)}). The others ran, and a whole copy "
+        "contains every phrase. Add a `LICENSE_WATCH_TOKEN` secret to stop the refusals.\n"
+    )
+
+
+def github_report(copies: Sequence[Copy], skipped: Sequence[str] = ()) -> str:
     if not copies:
-        return "## Licence watch\n\nNo unreviewed public copies on GitHub.\n"
+        return "## Licence watch\n\nNo unreviewed public copies on GitHub.\n" + _skipped_note(skipped)
     lines = [
         "## Licence watch",
         "",
@@ -236,12 +261,12 @@ def github_report(copies: Sequence[Copy]) -> str:
             f"| https://github.com/{_cell(copy.repo)} | {_cell('; '.join(copy.found_by))} "
             f"| {copy.licence} | {_cell('; '.join(copy.signs)) or '—'} |"
         )
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n" + _skipped_note(skipped)
 
 
 def run_github(api: _http.Api, allow_file: Path, summary: Path | None, out: Callable[[str], object]) -> int:
-    copies = find_copies(api, load_allowed(allow_file))
-    report = github_report(copies)
+    copies, skipped = find_copies(api, load_allowed(allow_file))
+    report = github_report(copies, skipped)
     out(report)
     if summary is not None:
         with summary.open("a", encoding="utf-8") as handle:

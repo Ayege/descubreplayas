@@ -853,6 +853,12 @@ it finds a fork or copy that is not in
 [`.github/license-watch-allow.txt`](.github/license-watch-allow.txt), and the
 list is in the run's summary. After reviewing a copy, add it to that file.
 
+GitHub often refuses code searches from the workflow's built-in token. A refused
+search is skipped and named in the summary, and the run still passes if at least
+one search ran. To stop the refusals, create a fine-grained personal access token
+with access to public repositories only and no permissions, and save it as the
+repository secret `LICENSE_WATCH_TOKEN`.
+
 The site check looks for the page tags the dashboard writes, beach descriptions
 copied word for word, the dashboard's image files at their usual paths, and the
 API's title and routes. Private repositories, and sites that rewrote the text
