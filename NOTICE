@@ -4,35 +4,64 @@ Copyright 2026 Ayesha Yege
 This product includes software developed by Ayesha Yege
 (https://www.linkedin.com/in/ayesha-yege/).
 
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+
+Required Notice: Copyright 2026 Ayesha Yege (https://descubreplayas.com.do)
+
+--------------------------------------------------------------------------
+NONCOMMERCIAL USE ONLY
+--------------------------------------------------------------------------
+You may use, modify and share this software for noncommercial purposes
+only, as LICENSE defines them. That includes personal use, research, and
+use by charitable, educational, public-research, public-safety, health,
+environmental-protection and government organisations.
+
+Any commercial use needs a separate written licence from the copyright
+holder. That includes selling the software, offering it as a paid service,
+and using it inside a for-profit product or operation.
+
+To ask for a commercial licence, contact Ayesha Yege at
+https://www.linkedin.com/in/ayesha-yege/ or open an issue at
+https://github.com/Ayege/descubreplayas.
 
 --------------------------------------------------------------------------
 ATTRIBUTION
 --------------------------------------------------------------------------
-Section 4(d) of the Apache License requires that any Derivative Work you
-distribute includes a readable copy of the attribution notices in this
-file — in a NOTICE file, in the documentation, or wherever third-party
-notices normally appear in your product.
+The Notices section of the licence requires that anyone who gets a copy of
+any part of this software from you also gets a copy of the licence terms,
+or their URL, and the "Required Notice" line above.
+
+--------------------------------------------------------------------------
+EARLIER VERSIONS
+--------------------------------------------------------------------------
+Versions up to and including the git tag "last-apache-2.0" were released
+under the Apache License 2.0 (code) and CC BY 4.0 (beach dataset). Those
+versions stay under those licences. Everything after that tag is under the
+terms in this file.
 
 --------------------------------------------------------------------------
 BEACH DATASET — SEPARATE LICENSE
 --------------------------------------------------------------------------
 The beach catalogue and its Spanish translations are NOT covered by the
-Apache License. They are licensed under Creative Commons Attribution 4.0
-International (CC BY 4.0) and require attribution when reused:
+PolyForm Noncommercial License. They are licensed under Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Reuse must be
+noncommercial and must give attribution:
 
     dashboard/beaches_data.py    55 Dominican Republic beaches
     dashboard/beaches_i18n.py    Spanish translations of that catalogue
     dashboard/beach_profiles.py  "Conoce esta playa" content per beach
+    dashboard/surf_data.py       Per-spot surf calibration
 
 See LICENSE-DATA.md for the terms and the required attribution string.
+Commercial use of the dataset needs written permission from the copyright
+holder.
 
 --------------------------------------------------------------------------
 THIRD-PARTY DATA SOURCES
 --------------------------------------------------------------------------
 This product retrieves data from external services, each under its own
 terms. They are not licensed by Ayesha Yege and are not covered by the
-Apache License:
+licences above:
 
   Copernicus Sentinel-2 (ESA)  Satellite imagery for detection.
                                Free and open; attribution required.

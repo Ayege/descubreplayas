@@ -1,16 +1,16 @@
 # Copyright 2026 Ayesha Yege
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# Licensed under the PolyForm Noncommercial License 1.0.0. You may use,
+# modify and share this file for noncommercial purposes only. Commercial
+# use requires a separate written licence from the copyright holder.
 #
-#     http://www.apache.org/licenses/LICENSE-2.0
+#     https://polyformproject.org/licenses/noncommercial/1.0.0
 #
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# The software is provided "as is", without any warranty or condition.
+# See LICENSE for the full terms and NOTICE for how to ask for a
+# commercial licence.
+#
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 """Streamlit beach explorer — tropical themed, full-map layout, bilingual (ES/EN).
 
@@ -278,8 +278,8 @@ REPO_URL = os.environ.get(
 # pay out to the Dominican Republic; PayPal-backed ones generally do.
 DONATE_URL = os.environ.get("DONATE_URL", "https://buymeacoffee.com/yegeayeshaj").strip()
 
-APACHE_URL = "https://www.apache.org/licenses/LICENSE-2.0"
-CC_BY_URL = "https://creativecommons.org/licenses/by/4.0/"
+CODE_LICENSE_URL = "https://polyformproject.org/licenses/noncommercial/1.0.0"
+DATA_LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
 
 _OG_TITLE = "Descubre Playas RD 🌴 — 55 Playas + Alertas de Sargazo"
 _TW_TITLE = "Descubre Playas RD — Alertas Sargazo Tiempo Real"
@@ -3121,11 +3121,11 @@ with st.sidebar:
         f"margin-top:8px;line-height:1.5'>{L['proudly_dr']}</div>"
         f"<div style='font-size:11px;color:#80cbc4;margin-top:6px;line-height:1.6'>"
         f"{L['license_code']} "
-        f"<a href='{APACHE_URL}' target='_blank' rel='license noopener' "
-        f"style='{_lnk}'>Apache 2.0</a>"
+        f"<a href='{CODE_LICENSE_URL}' target='_blank' rel='license noopener' "
+        f"style='{_lnk}'>PolyForm NC 1.0</a>"
         f" · {L['license_data']} "
-        f"<a href='{CC_BY_URL}' target='_blank' rel='license noopener' "
-        f"style='{_lnk}'>CC BY 4.0</a>"
+        f"<a href='{DATA_LICENSE_URL}' target='_blank' rel='license noopener' "
+        f"style='{_lnk}'>CC BY-NC 4.0</a>"
         f"</div>"
         # Own line: at the sidebar's 295px the icon and label were splitting
         # across two lines when this sat on the end of the licence line.

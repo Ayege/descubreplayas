@@ -799,34 +799,51 @@ This project is licensed in two parts.
 
 | What | Licence | File |
 | --- | --- | --- |
-| **Code** — pipeline, API, dashboard, models | [Apache License 2.0](LICENSE) | `LICENSE` + [`NOTICE`](NOTICE) |
-| **Beach dataset** — the 55-beach catalogue and its Spanish translations | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-DATA.md`](LICENSE-DATA.md) |
+| **Code** — pipeline, API, dashboard, models | [PolyForm Noncommercial 1.0.0](LICENSE) | `LICENSE` + [`NOTICE`](NOTICE) |
+| **Beach dataset** — the 55-beach catalogue, its Spanish translations, beach profiles and surf calibration | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | [`LICENSE-DATA.md`](LICENSE-DATA.md) |
 | **Images and species records** — `dashboard/static/`, `dashboard/data/` | Each keeps its source's licence, listed per item | [`LICENSE-DATA.md`](LICENSE-DATA.md) |
 
 © 2026 Ayesha Yege.
 
+The source is public, but this is **not open-source software**: both licences
+forbid commercial use without the author's consent.
+
 ### Using the code
 
-Apache 2.0 lets you use, modify and redistribute this software, including
-commercially, and grants you an explicit patent licence. In return, if you
-distribute a derivative you must:
+The PolyForm Noncommercial License lets you use, modify and share this
+software for any noncommercial purpose. That covers personal use, study and
+research, and use by charitable, educational, public-research, public-safety,
+health, environmental-protection and government organisations, whatever their
+source of funding.
 
-- include a copy of the licence,
-- keep the copyright, patent, trademark and attribution notices,
-- **carry forward the [`NOTICE`](NOTICE) file** — §4(d) requires a readable copy
-  of its attribution notices in your NOTICE file, your documentation, or
-  wherever third-party notices normally appear in your product, and
-- state which files you changed.
+You may not use it commercially. That includes selling it, offering it as a
+paid service, and using it inside a for-profit product or operation.
+
+If you share the software or a modified version, you must pass on the licence
+terms (or their URL) and the `Required Notice` line in [`NOTICE`](NOTICE).
+
+### Commercial licence
+
+Commercial use needs a separate written licence from the author. To ask for
+one, contact [Ayesha Yege on LinkedIn](https://www.linkedin.com/in/ayesha-yege/)
+or open an issue on this repository.
+
+### Earlier versions
+
+Versions up to and including the git tag `last-apache-2.0` were released under
+Apache 2.0 (code) and CC BY 4.0 (beach dataset). Those versions stay under
+those licences. Everything after that tag is under the licences above.
 
 ### Using the beach data
 
-`dashboard/beaches_data.py` and `dashboard/beaches_i18n.py` are an original
-compilation and are **not** covered by Apache 2.0. They are CC BY 4.0: reuse
-and adapt them freely, including commercially, as long as you credit the
-source. The attribution line to copy:
+`dashboard/beaches_data.py`, `dashboard/beaches_i18n.py`,
+`dashboard/beach_profiles.py` and `dashboard/surf_data.py` are an original
+compilation and are **not** covered by the code licence. They are CC BY-NC 4.0:
+reuse and adapt them for noncommercial purposes, as long as you credit the
+source. Commercial use needs written permission. The attribution line to copy:
 
 > Beach data from **Descubre Playas RD** by Ayesha Yege, licensed under
-> [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+> [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 > Source: <https://descubreplayas.com.do>
 
 ### Data this project consumes

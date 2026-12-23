@@ -1,16 +1,16 @@
 # Copyright 2026 Ayesha Yege
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# Licensed under the PolyForm Noncommercial License 1.0.0. You may use,
+# modify and share this file for noncommercial purposes only. Commercial
+# use requires a separate written licence from the copyright holder.
 #
-#     http://www.apache.org/licenses/LICENSE-2.0
+#     https://polyformproject.org/licenses/noncommercial/1.0.0
 #
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# The software is provided "as is", without any warranty or condition.
+# See LICENSE for the full terms and NOTICE for how to ask for a
+# commercial licence.
+#
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
 """Independent check of the Sentinel-2 detections against NOAA/USF daily AFAI.
 

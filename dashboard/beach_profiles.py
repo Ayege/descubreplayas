@@ -1,13 +1,16 @@
 # Copyright 2026 Ayesha Yege
 #
 # This file is DATA, not code. It is licensed under the Creative Commons
-# Attribution 4.0 International License (CC BY 4.0) -- NOT the Apache License
-# that covers the rest of this repository.
+# Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0) -- NOT
+# the PolyForm Noncommercial License that covers the rest of this repository.
 #
-#     https://creativecommons.org/licenses/by/4.0/
+#     https://creativecommons.org/licenses/by-nc/4.0/
 #
-# Share and adapt it freely, including commercially, provided you give
-# appropriate credit. See LICENSE-DATA.md for the attribution line to use.
+# Share and adapt it for noncommercial purposes, provided you give
+# appropriate credit. Commercial use requires written permission from the
+# copyright holder. See LICENSE-DATA.md for the attribution line to use.
+#
+# SPDX-License-Identifier: CC-BY-NC-4.0
 
 """Hand-written "Conoce esta playa" content.
 
