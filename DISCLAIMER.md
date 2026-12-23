@@ -94,10 +94,11 @@ El tratamiento de datos personales en República Dominicana se rige por la
 **Ley 172-13**. Si el servicio se ofrece a usuarios en la Unión Europea, puede
 resultar aplicable el RGPD.
 
-## 9. Software y datos abiertos
+## 9. Licencias del software y los datos
 
-El código se distribuye bajo la [Licencia Apache 2.0](LICENSE) y el catálogo de
-playas bajo [CC BY 4.0](LICENSE-DATA.md). Dichas licencias regulan los derechos
+El código se distribuye bajo la [Licencia PolyForm Noncommercial 1.0.0](LICENSE)
+y el catálogo de playas bajo [CC BY-NC 4.0](LICENSE-DATA.md). Ambas prohíben el
+uso comercial sin autorización escrita de la autora. Dichas licencias regulan los derechos
 sobre el software y los datos; **este aviso regula el uso del servicio** y no
 las amplía ni las sustituye.
 
@@ -182,10 +183,11 @@ and avoid duplicates. Unsubscribe at any time with `/stop`. Processing of
 personal data in the Dominican Republic is governed by **Law 172-13**; the GDPR
 may apply where the service reaches users in the European Union.
 
-## 9. Open source and open data
+## 9. Software and data licences
 
-Code is licensed under the [Apache License 2.0](LICENSE) and the beach
-catalogue under [CC BY 4.0](LICENSE-DATA.md). Those licences govern rights in
+Code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) and
+the beach catalogue under [CC BY-NC 4.0](LICENSE-DATA.md). Both forbid
+commercial use without the author's written consent. Those licences govern rights in
 the software and data; **this notice governs use of the service** and neither
 extends nor replaces them.
 

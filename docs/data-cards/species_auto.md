@@ -9,7 +9,7 @@ check them again before relying on this card.
 
 ## Licence and credit
 
-This file is **not** covered by the CC BY 4.0 licence on the beach dataset.
+This file is **not** covered by the CC BY-NC 4.0 licence on the beach dataset.
 Records keep the licence of their source.
 
 | Source | Used for | Credit |
