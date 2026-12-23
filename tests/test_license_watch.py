@@ -115,7 +115,8 @@ def test_allow_list_ignores_comments_and_case() -> None:
 
 def test_github_check_reports_unreviewed_copies_only() -> None:
     github = _github()
-    copies = lw.find_copies(_api(github), allowed={"reviewed/fork"})
+    copies, skipped = lw.find_copies(_api(github), allowed={"reviewed/fork"})
+    _check(skipped == [], "every search ran")
     _check([c.repo for c in copies] == ["AcmeTravel/beach-app", "student/descubreplayas"], "own repo and reviewed fork left out")
     company, student = copies
     _check(company.found_by == ['contains "Descubre Playas RD"', 'contains "BEACH_TEXT_ES"'], "every phrase that matched")
@@ -127,9 +128,26 @@ def test_github_check_reports_unreviewed_copies_only() -> None:
 
 def test_github_check_handles_missing_licence_and_deleted_repo() -> None:
     github = _GitHub(forks=["gone/repo", "bare/repo"], hits={}, repos={"bare/repo": {"owner": {"type": "User"}}})
-    gone, bare = sorted(lw.find_copies(_api(github), allowed=set()), key=lambda c: c.repo, reverse=True)
+    gone, bare = sorted(lw.find_copies(_api(github), allowed=set())[0], key=lambda c: c.repo, reverse=True)
     _check(bare.licence == "missing" and bare.signs == ["the licence file was removed"], "no licence file is a sign")
     _check(gone.repo == "gone/repo" and gone.owner_type == "", "a repository that vanished mid-run does not stop the check")
+
+
+def test_a_refused_search_is_skipped_and_reported() -> None:
+    github = _github()
+    refused = lw.FINGERPRINTS[0]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/search/code" and request.url.params["q"] == f'"{refused}"':
+            return _json({}, 429)
+        return github(request)
+
+    copies, skipped = lw.find_copies(_api(handler), allowed={"reviewed/fork"})
+    _check(skipped == [refused], "the refused phrase is named")
+    _check([c.repo for c in copies] == ["AcmeTravel/beach-app", "student/descubreplayas"], "the other searches still find the copy")
+    report = lw.github_report(copies, skipped)
+    _check("refused 1 of the" in report and f"`{refused}`" in report, "the report says what was skipped")
+    _check("refused" in lw.github_report([], skipped) and "refused" not in lw.github_report([]), "also when nothing was found")
 
 
 def test_report_escapes_text_from_other_repositories() -> None:
@@ -152,6 +170,8 @@ def test_github_command_exit_codes_and_summary() -> None:
             allow.write_text("AcmeTravel/beach-app\nstudent/descubreplayas\nreviewed/fork\n", encoding="utf-8")
             code = lw.main(argv, transport=httpx.MockTransport(_github()), sleep=lambda _: None, out=lines.append)
             _check(code == lw.EXIT_CLEAN, "everything reviewed: exit 0")
+            only_forks = httpx.MockTransport(lambda r: _json([]) if r.url.path.endswith("/forks") else _json({}, 429))
+            _check(lw.main(argv, transport=only_forks, sleep=lambda _: None, out=lines.append) == lw.EXIT_ERROR, "no search ran: exit 2")
             failing = httpx.MockTransport(lambda _: _json({}, 403))
             _check(lw.main(argv, transport=failing, sleep=lambda _: None, out=lines.append) == lw.EXIT_ERROR, "API refusal: exit 2")
         with mock.patch.dict(os.environ, {"GITHUB_TOKEN": ""}):
