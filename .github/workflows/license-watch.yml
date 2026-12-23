@@ -1,0 +1,35 @@
+# Weekly search for public copies of this project on GitHub.
+# The run fails when it finds a fork or copy that is not listed in
+# .github/license-watch-allow.txt, and GitHub emails the failure to the owner.
+# The list of copies is in the run's summary. See README "Watching for reuse".
+
+name: license-watch
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"   # 13:00 UTC every Monday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements/ingest.lock
+
+      - name: Install the ingest lockfile
+        run: pip install --require-hashes -r requirements/ingest.lock
+
+      - name: Look for unreviewed copies
+        run: python -m scripts.license_watch github
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

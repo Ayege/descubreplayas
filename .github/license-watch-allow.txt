@@ -1,0 +1,9 @@
+# Public copies of this project that the author has reviewed.
+#
+# The licence-watch workflow reports every fork or copy on GitHub that is not
+# listed here. After checking one, add it as `owner/name`, one per line, with a
+# short note on why it is fine: a noncommercial use that kept the licence, or a
+# commercial licence you granted.
+#
+#   some-university/descubreplayas   # research fork, licence kept, 2027-01
+#   some-company/beach-app           # commercial licence signed 2027-02
