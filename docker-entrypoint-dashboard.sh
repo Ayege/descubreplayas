@@ -45,6 +45,7 @@ perl -i -pe 'BEGIN{undef $/;} s|(<head>\s*)|$1
     <meta name="keywords" content="playas República Dominicana, sargazo RD, alerta sargazo, Dominican Republic beaches, sargassum alert, Punta Cana, Samaná, Puerto Plata, Barahona">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="author" content="Ayesha Yege">
+    <meta name="generator" content="Descubre Playas RD">
     <meta name="geo.region" content="DO">
     <meta name="geo.placename" content="República Dominicana">
     <base href="/">

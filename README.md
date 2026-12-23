@@ -834,6 +834,30 @@ Versions up to and including the git tag `last-apache-2.0` were released under
 Apache 2.0 (code) and CC BY 4.0 (beach dataset). Those versions stay under
 those licences. Everything after that tag is under the licences above.
 
+### Watching for reuse
+
+Two checks help the author find copies to review against the licence. Neither
+can tell whether a use is commercial: they find copies and list the signs worth
+a closer look, and the author decides.
+
+```bash
+# Public copies on GitHub: forks, and code containing text only this project has
+GITHUB_TOKEN=$(gh auth token) python -m scripts.license_watch github
+
+# Is a website running this app or using its data?
+python -m scripts.license_watch site https://example.com
+```
+
+The `license-watch` workflow runs the GitHub check every Monday. It fails when
+it finds a fork or copy that is not in
+[`.github/license-watch-allow.txt`](.github/license-watch-allow.txt), and the
+list is in the run's summary. After reviewing a copy, add it to that file.
+
+The site check looks for the page tags the dashboard writes, beach descriptions
+copied word for word, the dashboard's image files at their usual paths, and the
+API's title and routes. Private repositories, and sites that rewrote the text
+and re-encoded the images, are not visible to either check.
+
 ### Using the beach data
 
 `dashboard/beaches_data.py`, `dashboard/beaches_i18n.py`,
