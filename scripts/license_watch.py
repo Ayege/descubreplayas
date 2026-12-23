@@ -77,8 +77,9 @@ FINGERPRINTS = (
     "Classic palm-lined white-sand beach on the Coconut Coast",
 )
 
-# GitHub allows 10 code searches a minute with a token.
-SEARCH_DELAY_S = 7.0
+# GitHub allows 10 code searches a minute with a personal token, but the Actions
+# token was refused at one every 7 seconds. Six searches at this pace take 3 minutes.
+SEARCH_DELAY_S = 30.0
 GITHUB_DELAY_S = 0.5
 PAGE_SIZE = 100
 MAX_FORK_PAGES = 10
